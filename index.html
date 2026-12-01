@@ -7,18 +7,57 @@
   <link rel="stylesheet" href="CSS/firststyle.css">
 </head>
 <body>
-  <nav>
-    <ul>
-      <li><a href="flashcards.html">Flashcards</a></li>
-      <li><a href="to-do.html">To-do list</a></li>
-    </ul>
-  </nav>
 
-  <h1>School helper</h1>
-  <h2>This website will help you with learning words in other languages and making a to-do list.</h2>
-  <p>
-    <img src="Images/todo1.png" alt="To-do list">
-    <img src="Images/germ.png" alt="German flag">
-  </p>
+  <!-- Desktop icons -->
+  <div class="icons">
+    <a class="icon" href="flashcards.html"><img src="Images/icon-cards.svg" alt="">Flashcards</a>
+    <a class="icon" href="to-do.html"><img src="Images/icon-todo.svg" alt="">To-do list</a>
+  </div>
+
+  <!-- The window -->
+  <div class="window">
+    <div class="title-bar">
+      <span>School helper</span>
+      <div>
+        <span class="title-button">_</span>
+        <span class="title-button">□</span>
+        <a class="title-button close" href="index.html">X</a>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="flashcards.html">Flashcards</a></li>
+        <li><a href="to-do.html">To-do list</a></li>
+      </ul>
+    </nav>
+
+    <div class="main">
+      <h1>School helper</h1>
+      <h2>This website will help you with learning words in other languages and making a to-do list.</h2>
+
+      <div class="programs">
+        <a class="program" href="flashcards.html">
+          <img src="Images/germ.png" alt="German flag">
+          <b>Flashcards</b>
+          Learn German words
+        </a>
+        <a class="program" href="to-do.html">
+          <img src="Images/todo1.png" alt="To-do list">
+          <b>To-do list</b>
+          Keep track of your tasks
+        </a>
+      </div>
+    </div>
+
+    <div class="status-bar">2 objects</div>
+  </div>
+
+  <!-- Taskbar -->
+  <div class="taskbar">
+    <a class="start-button" href="index.html">start</a>
+    <span class="task">School helper</span>
+  </div>
+
 </body>
 </html>

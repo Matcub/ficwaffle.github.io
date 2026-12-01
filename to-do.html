@@ -7,19 +7,49 @@
   <link rel="stylesheet" href="CSS/firststyle.css">
 </head>
 <body>
-  <nav>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="flashcards.html">Flashcards</a></li>
-    </ul>
-  </nav>
 
-  <h1>To-do list</h1>
-  <p>Here you can make a to-do list to help you with keeping track of your tasks.</p>
+  <!-- Desktop icons -->
+  <div class="icons">
+    <a class="icon" href="index.html"><img src="Images/icon-home.svg" alt="">Home</a>
+    <a class="icon" href="flashcards.html"><img src="Images/icon-cards.svg" alt="">Flashcards</a>
+  </div>
 
-  <input id="task" placeholder="New task">
-  <button id="add">Add</button>
-  <ul id="list"></ul>
+  <!-- The window -->
+  <div class="window">
+    <div class="title-bar">
+      <span>To-do list</span>
+      <div>
+        <span class="title-button">_</span>
+        <span class="title-button">□</span>
+        <a class="title-button close" href="index.html">X</a>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="flashcards.html">Flashcards</a></li>
+      </ul>
+    </nav>
+
+    <div class="main">
+      <h1>To-do list</h1>
+      <p>Here you can make a to-do list to help you with keeping track of your tasks. Tick a task when it is done.</p>
+
+      <input id="task" placeholder="New task">
+      <button id="add">Add</button>
+
+      <ul id="list"></ul>
+    </div>
+
+    <div class="status-bar" id="count">Tasks: 0</div>
+  </div>
+
+  <!-- Taskbar -->
+  <div class="taskbar">
+    <a class="start-button" href="index.html">start</a>
+    <span class="task">To-do list</span>
+  </div>
 
   <script>
     const input = document.getElementById("task");
@@ -27,18 +57,24 @@
 
     function addTask() {
       if (input.value === "") {
+        alert("Please write a task first.");
         return;
       }
 
       const li = document.createElement("li");
-      li.innerText = input.value;
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
 
-      li.addEventListener("click", (event) => {
-        event.target.classList.toggle("done");
+      checkbox.addEventListener("change", () => {
+        li.classList.toggle("done");
       });
 
+      li.appendChild(checkbox);
+      li.append(" " + input.value);
       list.appendChild(li);
+
       input.value = "";
+      document.getElementById("count").textContent = "Tasks: " + list.children.length;
     }
 
     document.getElementById("add").addEventListener("click", addTask);
