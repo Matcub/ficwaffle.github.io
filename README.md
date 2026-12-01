@@ -1,2 +1,5 @@
-# fictional-waffle
-Website about Bulgarian-Deutch flashcard and basically school help.
+# School helper
+
+A small school website with German-English flashcards and a to-do list.
+
+Live site: https://schoolym.github.io/ficwaffle.github.io/

@@ -46,3 +46,8 @@ nav ul li a {
 text-decoration: none;
 color: #111111;
 }
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.5;
+}

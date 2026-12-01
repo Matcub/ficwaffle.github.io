@@ -1,409 +1,410 @@
-const RAW = `
-#1
-@Begrüßung und Verabschiedung|Поздрави и сбогуване
-Hallo!|Здравей!
-Hi!|Здрасти!
-Grüß dich!|Здравей!||Разговорно, особено в Южна Германия и Австрия.
-Tschüss!|Чао!||Неформално сбогуване – с приятели.
-Bis bald!|До скоро!
-Guten Morgen!|Добро утро!
-Guten Tag!|Добър ден!
-Guten Abend!|Добър вечер!
-Gute Nacht!|Лека нощ!||Казва се преди лягане, не като поздрав вечер.
-Auf Wiedersehen!|Довиждане!||Учтиво, официално сбогуване.
-@Wohlbefinden|Как си?
-Wie geht es dir?|Как си?||Към приятел или дете (du).
-Wie geht es Ihnen?|Как сте?||Учтива форма (Sie) – Ihnen винаги с главна буква.
-Ausgezeichnet.|Отлично.
-Gut.|Добре.
-Fantastisch.|Фантастично.
-Prima.|Чудесно.
-Super.|Супер.
-Toll.|Страхотно.
-Es geht.|Бива.
-Nicht besonders gut.|Не особено добре.
-So lala.|Горе-долу.
-Katastrophal.|Катастрофално.
-Schlecht.|Зле.
-@Zahlen|Числа
-null|нула
-eins|едно||При броене: eins. Пред съществително: ein (ein Buch).
-zwei|две
-drei|три
-vier|четири
-fünf|пет
-sechs|шест||Произнася се „зекс“.
-sieben|седем
-acht|осем
-neun|девет
-zehn|десет
-elf|единайсет
-zwölf|дванайсет
-zwanzig|двайсет||21 = einundzwanzig – първо единиците, после десетиците.
-dreißig|трийсет||Единственото с -ßig вместо -zig.
-vierzig|четиридесет
-fünfzig|петдесет
-sechzig|шейсет||Без „s“: sechzig, не sechszig.
-siebzig|седемдесет||Без „en“: siebzig, не siebenzig.
-achtzig|осемдесет
-neunzig|деветдесет
-hundert|сто
-@Fragewörter|Въпросителни думи
-wo|къде
-Wo wohnst du?|Къде живееш?
-wie|как
-Wie heißt du?|Как се казваш?
-Wie alt bist du?|На колко си години?
-Wie ist deine Handynummer?|Какъв е мобилният ти номер?
-was|какво
-Was studierst du?|Какво следваш?
-woher|откъде
-Woher kommst du?|Откъде си?
-@Wichtige Wörter|Важни думи
-arbeiten|работя
-Sie arbeitet als Kellnerin.|Тя работи като сервитьорка.
-der Beruf|професия|die Berufe
-Er ist Lehrer von Beruf.|Той е учител по професия.
-Er ist Ingenieur von Beruf.|Той е инженер по професия.
-buchstabieren|произнасям буква по буква
-Buchstabieren Sie bitte!|Кажете го буква по буква, моля!
-heißen|казвам се||ich heiße, du heißt, er/sie/es heißt
-Ich heiße …|Казвам се …
-das Hobby|хоби|die Hobbys
-Mein Hobby ist Sport.|Моето хоби е спортът.
-Mein Hobby sind Computerspiele.|Моето хоби са компютърните игри.
-kommen|идвам
-Ich komme aus …|Идвам от …
-Deutschland|Германия
-England|Англия
-Frankreich|Франция
-Italien|Италия
-Österreich|Австрия
-Bulgarien|България
-mögen|харесвам||ich mag, du magst, er/sie/es mag
-Ich mag …|Харесвам …
-Filme|филми
-Musik|музика
-Sport|спорт
-sein|съм||ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind
-Ich bin …|Аз съм …
-Mein Name ist …|Моето име е …
-… Jahre alt sein|… години съм
-Ich bin 15 Jahre alt.|На 15 години съм.
-Er ist Schüler.|Той е ученик.
-Sie ist Schülerin.|Тя е ученичка.||Женският род на професии и роли: + -in (Schüler → Schülerin).
-Er ist Student.|Той е студент.
-studieren|следвам
-Ich studiere Informatik.|Следвам информатика.
-wohnen|живея
-Ich wohne in Berlin.|Живея в Берлин.
-ja|да
-nein|не
-#2
-@Schulfächer|Учебни предмети
-das Fach|предмет|die Fächer
-die Biologie (Bio)|биология|–||Думи на -ie обикновено са die.
-die Chemie|химия|–
-das Deutsch|немски език|–||Езиците са среден род: das Deutsch, das Englisch.
-das Englisch|английски език|–
-die Erdkunde|география|–
-die Geschichte|история|die Geschichten||Geschichte значи и „разказ“.
-die Informatik|информатика|–
-die Kunst|изкуство|–
-die Mathematik (Mathe)|математика|–
-die Physik|физика|–||Думи на -ik обикновено са die.
-die Religion|религия|–
-der Sport|спорт, физкултура|–
-@Wochentage|Дни от седмицата
-der Montag|понеделник|die Montage||Всички дни са der. „В понеделник“ = am Montag.
-der Dienstag|вторник|die Dienstage
-der Mittwoch|сряда|die Mittwoche||Mitt-woch = „средата на седмицата“.
-der Donnerstag|четвъртък|die Donnerstage
-der Freitag|петък|die Freitage
-der Samstag|събота|die Samstage
-der Sonntag|неделя|die Sonntage
-@Die Zeit|Часът и времето
-beginnen|започвам
-dauern|трая, продължавам
-das Ende|край|die Enden
-zu Ende sein|свършва, приключва
-halb|половин
-halb neun|осем и половина||halb neun = 8:30 (половината към девет), а не 9:30!
-nach|след
-nach neun|след девет
-spät|късен, късно
-Wie spät ist es?|Колко е часът?
-die Stunde|час|die Stunden||Stunde = 60 минути или учебен час. Часът на часовника е Uhr.
-die Uhr|часовник|die Uhren||Значи и „час“ при казване на часа: um 8 Uhr.
-um 8 Uhr|в 8 часа
-Um wie viel Uhr?|В колко часа?
-das Viertel|четвърт|die Viertel
-Es ist (ein) Viertel vor drei.|Три без петнайсет е.||= 2:45. Viertel nach drei = 3:15.
-von … bis|от … до
-vor|пред, преди
-vor eins / ein Uhr|преди един
-wann|кога
-die Woche|седмица|die Wochen
-in der Woche|през седмицата
-@In der Schule|В училище
-die Aufgabe|задача|die Aufgaben
-Aufgaben lösen|решавам задачи
-die Aussprache|произношение|die Aussprachen
-die Aussprache üben|упражнявам произношението
-das Bild|картина|die Bilder
-Bilder malen|рисувам картини
-der Computer|компютър|die Computer
-am Computer arbeiten|работя на компютъра
-der Dialog|диалог|die Dialoge
-Dialoge spielen|разигравам диалози
-das Experiment|експеримент|die Experimente||Думи на -ment обикновено са das.
-Experimente machen|правя експерименти
-die Gymnastik|гимнастика|–
-Gymnastik machen|правя гимнастика
-das Internet|интернет|–
-im Internet surfen|сърфирам в интернет
-das Labor|лаборатория|die Labore
-im Labor arbeiten|работя в лаборатория
-die Lektüre|четиво|die Lektüren
-über Lektüren diskutieren|обсъждам литературни произведения
-lernen|уча
-die Literatur|литература|die Literaturen
-Literatur lesen|чета литературни произведения
-malen|рисувам с бои, боядисвам||malen = с бои; zeichnen = с молив.
-programmieren|програмирам
-rechnen|смятам
-der Satz|изречение|die Sätze
-einen Satz bilden|образувам изречение
-der Text|текст|die Texte
-turnen|правя гимнастика
-die Vokabel|лексика, дума|die Vokabeln
-Vokabeln lernen|уча думи
-der Volleyball|волейбол|–
-Volleyball spielen|играя волейбол
-zeichnen|рисувам, скицирам||zeichnen = с молив; malen = с бои.
-@Schulsachen|Училищни пособия
-der Bleistift|молив|die Bleistifte
-das Buch|книга|die Bücher
-das Federmäppchen|несесер|die Federmäppchen||Умалителните на -chen са винаги das.
-das Heft|тетрадка|die Hefte
-der Kugelschreiber|химикалка|die Kugelschreiber||Разговорно: der Kuli.
-das Lineal|линийка|die Lineale
-das Notizbuch|бележник|die Notizbücher||Сложна дума: родът е от последната част (das Buch).
-der Ordner|папка, класьор|die Ordner
-der Radiergummi|гумичка|die Radiergummis
-die Schultasche|училищна чанта|die Schultaschen
-der Spitzer|острилка|die Spitzer
-das Tablet|таблет|die Tablets
-der Taschenrechner|джобен калкулатор|die Taschenrechner
-die Turnhose|спортни панталони|die Turnhosen
-die Turnschuhe|спортни обувки, маратонки|nur Pl.
-der USB-Stick|флашка|die USB-Sticks
-der Zeichenblock|блокче за рисуване|die Zeichenblöcke
-der Zirkel|пергел|die Zirkel
-@Adjektive|Прилагателни
-blöd|глупав, тъп
-cool|готин
-doof|тъп
-interessant|интересен
-klasse|супер||Не се изменя: ein klasse Film.
-langweilig|скучен
-leicht|лесен
-nötig|нужен
-schwer|сложен, тежък
-schwierig|труден
-toll|страхотен
-unnötig|ненужен, непотребен||un- = не- (nötig → unnötig).
-@Schulräume|Училищни помещения
-die Aula|аула|die Aulen
-die Bibliothek|библиотека|die Bibliotheken
-die Cafeteria|ресторант на самообслужване|die Cafeterias
-das Chemielabor|лаборатория по химия|die Chemielabore
-der Informatikraum|зала за информатика|die Informatikräume
-das Lehrerzimmer|учителска стая|die Lehrerzimmer
-das Sekretariat|секретариат|die Sekretariate
-die Sporthalle|спортна зала|die Sporthallen
-die Toilette|тоалетна|die Toiletten
-die Treppe|стълби|die Treppen
-@Ortsangaben|Къде се намира?
-das Erdgeschoss|партер|die Erdgeschosse
-im Erdgeschoss|на партера
-der Stock|етаж|die Stockwerke||В Германия партерът не се брои: erster Stock е етажът над партера.
-im ersten / zweiten Stock|на първия / втория етаж
-links|вляво, отляво
-oben|горе
-rechts|вдясно, отдясно
-unten|долу
-@Wichtige Wörter|Важни думи
-brauchen|нуждая се
-finden|намирам
-Wie findest du das Fach?|Как намираш предмета?
-Ich finde das Fach langweilig.|Намирам предмета за скучен.
-der Geldbeutel|портмоне|die Geldbeutel
-haben|имам||ich habe, du hast, er/sie/es hat
-die Pausenbrotbox|кутия за храна (закуска в училище)|die Pausenbrotboxen
-die Schule|училище|die Schulen
-Spaß machen|доставям удоволствие
-Das macht mir Spaß.|Това ми доставя удоволствие.
-der Stundenplan|седмична програма|die Stundenpläne
-suchen|търся
-der Unterricht|учебен час, обучение, занятия|nur Sg.
-die Zahl|число|die Zahlen
-#3
-@Essen|Храна
-der Apfel|ябълка|die Äpfel
-die Banane|банан|die Bananen
-die Bratwurst|братвурст (пържена наденица)|die Bratwürste
-das Brot|хляб|die Brote
-das Brötchen|хлебче|die Brötchen||-chen → das.
-die Butter|масло|–
-das Ei|яйце|die Eier
-der Fisch|риба|die Fische
-das Fleisch|месо|–
-das Gemüse|зеленчуци|nur Sg.||В немски е единствено число: Das Gemüse ist frisch.
-die Gurke|краставица|die Gurken
-der Hamburger|хамбургер|die Hamburger
-der Honig|мед|die Honige
-der Joghurt|кисело мляко, йогурт|die Joghurts
-die Kartoffel|картоф|die Kartoffeln
-der Kaffee|кафе|die Kaffees
-der Kakao|какао|die Kakaos
-der Käse|сирене, кашкавал|die Käse
-die Konfitüre|конфитюр|die Konfitüren
-das Kotelett|котлет|die Koteletts
-der Kuchen|сладкиш|die Kuchen
-das Mehl|брашно|–
-die Milch|мляко|–
-der Milchreis|мляко с ориз|–
-das Obst|плодове|nur Sg.||В немски е единствено число: das Obst.
-der Paprika|чушка|die Paprika
-der Pfannkuchen|палачинка, поничка|die Pfannkuchen
-die Pizza|пица|die Pizzas / die Pizzen
-die Pommes frites|пържени картофи|nur Pl.||Разговорно: die Pommes.
-das Rührei|бъркани яйца|die Rühreier
-der Saft|сок|die Säfte
-der Salat|салата|die Salate
-die Salzstange|солета|die Salzstangen
-der Schinken|шунка|die Schinken
-das Schnitzel|шницел|die Schnitzel
-die Schokolade|шоколад|die Schokoladen
-der Schokoriegel|шоколадово блокче|die Schokoriegel
-die Soße|сос|die Soßen
-das Spiegelei|яйце на очи|die Spiegeleier||Spiegel (огледало) + Ei (яйце).
-das Steak|пържола|die Steaks
-die Suppe|супа|die Suppen
-die Süßigkeiten|сладки, сладкиши|nur Pl.
-der Tee|чай|die Tees
-die Tomate|домат|die Tomaten
-die Wurst|салам, колбас|die Würste
-der Zucker|захар|–
-@Essenszeiten|Хранения
-die Mahlzeit|ядене, хранене|die Mahlzeiten
-das Frühstück|закуска|die Frühstücke
-zum Frühstück|на закуска
-frühstücken|закусвам
-das Mittagessen|обяд|die Mittagessen
-zu Mittag essen|обядвам
-das Abendessen|вечеря|die Abendessen
-zu Abend essen|вечерям
-@Tageszeit|Части от деня
-der Morgen|утро, сутрин|die Morgen
-am Morgen / morgens|сутрин
-der Mittag|обед, пладне|die Mittage
-am Mittag / mittags|по обед
-der Abend|вечер|die Abende
-am Abend / abends|вечер||Частите от деня са der: der Morgen, der Mittag, der Abend (но die Nacht).
-@Geschäfte|Магазини
-die Bäckerei|пекарна|die Bäckereien||Думи на -ei са винаги die.
-in der Bäckerei|в пекарната
-der Markt|пазар|die Märkte
-auf dem Markt|на пазара
-die Metzgerei|месарница|die Metzgereien
-in der Metzgerei|в месарницата
-der Supermarkt|супермаркет|die Supermärkte
-im Supermarkt|в супермаркета
-der Tante-Emma-Laden|квартална бакалия|die Tante-Emma-Läden
-im Tante-Emma-Laden|в кварталната бакалия
-@Lokale|Заведения
-das Café|кафене|die Cafés
-im Café|в кафенето
-die Imbissbude|снек-бар|die Imbissbuden
-an der Imbissbude|на снек-бара
-die Mensa|менза, стол|die Mensas / die Mensen
-in der Mensa|в мензата, в стола
-die Pizzeria|пицария|die Pizzerias
-in der Pizzeria|в пицарията
-das Restaurant|ресторант|die Restaurants
-im Restaurant|в ресторанта
-@Geschmack|Вкус
-bitter|горчив
-fade|безвкусен, блудкав
-fett|тлъст, мазен
-mager|постен
-mild|без силно изразен вкус
-pikant|пикантен
-sauer|кисел
-salzig|солен
-scharf|лютив
-süß|сладък
-weich|мек
-würzig|ароматен
-@Wichtige Wörter|Важни думи
-alles|всичко
-Das ist alles.|Това е всичко.
-bestellen|поръчвам
-essen|ям||ich esse, du isst, er/sie/es isst
-das Essen|ядене|–
-etwas|нещо
-Möchten Sie noch etwas?|Искате ли още нещо?
-gern|с удоволствие||Ich trinke gern Tee. = Обичам да пия чай.
-Ich hätte gern …|Бих искал …||Учтив начин да поръчаш: Ich hätte gern einen Tee.
-gesund|здрав
-das Haus|къща|die Häuser
-zu Hause|у дома
-immer|винаги
-kalt|студен
-kaufen|купувам
-kochen|готвя
-kosten|струвам
-Was kostet das?|Колко струва това?
-lange|дълго
-das Lieblingsessen|любима храна|–
-das Lieblingsgetränk|любима напитка|die Lieblingsgetränke
-mögen|обичам, харесвам||ich mag, du magst, er/sie/es mag
-oft|често
-selten|рядко
-trinken|пия
-der Vegetarier|вегетарианец|die Vegetarier
-warm|топъл
-wünschen|пожелавам
-Was wünschen Sie (bitte)?|Какво ще желаете?
-#4
-@Familie und Verwandte|Семейство и роднини
-der Bruder|брат|die Brüder
-die Schwester|сестра|die Schwestern
-die Zwillingsschwester|сестра близначка|die Zwillingsschwestern
-das Einzelkind|единствено дете|die Einzelkinder
-die Geschwister|братя и сестри|nur Pl.
-die Eltern|родители|nur Pl.
-der Vater|баща|die Väter
-die Mutter|майка|die Mütter
-der Sohn|син|die Söhne
-die Tochter|дъщеря|die Töchter
-der Cousin|братовчед|die Cousins||Произнася се „кузен“, както на френски.
-die Cousine|братовчедка|die Cousinen
-die Großeltern|баба и дядо|nur Pl.
-die Großmutter|баба|die Großmütter||Разговорно: die Oma.
-der Großvater|дядо|die Großväter||Разговорно: der Opa.
-der Onkel|чичо|die Onkel
-die Tante|леля|die Tanten
-die Familie|семейство|die Familien
-@Haustiere|Домашни любимци
-der Hamster|хамстер|die Hamster
-der Hund|куче|die Hunde
-der Kanarienvogel|канарче|die Kanarienvögel
-das Kaninchen|зайче|die Kaninchen||-chen → das.
-die Katze|котка|die Katzen
-der Labrador|лабрадор|die Labradore
-das Meerschweinchen|морско свинче|die Meerschweinchen
-das Tier|животно|die Tiere
-`;
+// All the words for the flashcards.
+// de = German, en = English, plural = plural form (only for nouns)
+
+const words = [
+  // Lesson 1
+  { lesson: 1, topic: "Greetings", de: "Hallo!", en: "Hello!" },
+  { lesson: 1, topic: "Greetings", de: "Hi!", en: "Hi!" },
+  { lesson: 1, topic: "Greetings", de: "Grüß dich!", en: "Hello! (informal)" },
+  { lesson: 1, topic: "Greetings", de: "Tschüss!", en: "Bye!" },
+  { lesson: 1, topic: "Greetings", de: "Bis bald!", en: "See you soon!" },
+  { lesson: 1, topic: "Greetings", de: "Guten Morgen!", en: "Good morning!" },
+  { lesson: 1, topic: "Greetings", de: "Guten Tag!", en: "Good day!" },
+  { lesson: 1, topic: "Greetings", de: "Guten Abend!", en: "Good evening!" },
+  { lesson: 1, topic: "Greetings", de: "Gute Nacht!", en: "Good night!" },
+  { lesson: 1, topic: "Greetings", de: "Auf Wiedersehen!", en: "Goodbye!" },
+
+  { lesson: 1, topic: "How are you?", de: "Wie geht es dir?", en: "How are you?" },
+  { lesson: 1, topic: "How are you?", de: "Wie geht es Ihnen?", en: "How are you? (polite)" },
+  { lesson: 1, topic: "How are you?", de: "Ausgezeichnet.", en: "Excellent." },
+  { lesson: 1, topic: "How are you?", de: "Gut.", en: "Good." },
+  { lesson: 1, topic: "How are you?", de: "Fantastisch.", en: "Fantastic." },
+  { lesson: 1, topic: "How are you?", de: "Prima.", en: "Brilliant." },
+  { lesson: 1, topic: "How are you?", de: "Super.", en: "Super." },
+  { lesson: 1, topic: "How are you?", de: "Toll.", en: "Awesome." },
+  { lesson: 1, topic: "How are you?", de: "Es geht.", en: "It's okay." },
+  { lesson: 1, topic: "How are you?", de: "Nicht besonders gut.", en: "Not very good." },
+  { lesson: 1, topic: "How are you?", de: "So lala.", en: "So-so." },
+  { lesson: 1, topic: "How are you?", de: "Katastrophal.", en: "Terrible." },
+  { lesson: 1, topic: "How are you?", de: "Schlecht.", en: "Bad." },
+
+  { lesson: 1, topic: "Numbers", de: "null", en: "zero" },
+  { lesson: 1, topic: "Numbers", de: "eins", en: "one" },
+  { lesson: 1, topic: "Numbers", de: "zwei", en: "two" },
+  { lesson: 1, topic: "Numbers", de: "drei", en: "three" },
+  { lesson: 1, topic: "Numbers", de: "vier", en: "four" },
+  { lesson: 1, topic: "Numbers", de: "fünf", en: "five" },
+  { lesson: 1, topic: "Numbers", de: "sechs", en: "six" },
+  { lesson: 1, topic: "Numbers", de: "sieben", en: "seven" },
+  { lesson: 1, topic: "Numbers", de: "acht", en: "eight" },
+  { lesson: 1, topic: "Numbers", de: "neun", en: "nine" },
+  { lesson: 1, topic: "Numbers", de: "zehn", en: "ten" },
+  { lesson: 1, topic: "Numbers", de: "elf", en: "eleven" },
+  { lesson: 1, topic: "Numbers", de: "zwölf", en: "twelve" },
+  { lesson: 1, topic: "Numbers", de: "zwanzig", en: "twenty" },
+  { lesson: 1, topic: "Numbers", de: "dreißig", en: "thirty" },
+  { lesson: 1, topic: "Numbers", de: "vierzig", en: "forty" },
+  { lesson: 1, topic: "Numbers", de: "fünfzig", en: "fifty" },
+  { lesson: 1, topic: "Numbers", de: "sechzig", en: "sixty" },
+  { lesson: 1, topic: "Numbers", de: "siebzig", en: "seventy" },
+  { lesson: 1, topic: "Numbers", de: "achtzig", en: "eighty" },
+  { lesson: 1, topic: "Numbers", de: "neunzig", en: "ninety" },
+  { lesson: 1, topic: "Numbers", de: "hundert", en: "one hundred" },
+
+  { lesson: 1, topic: "Question words", de: "wo", en: "where" },
+  { lesson: 1, topic: "Question words", de: "Wo wohnst du?", en: "Where do you live?" },
+  { lesson: 1, topic: "Question words", de: "wie", en: "how" },
+  { lesson: 1, topic: "Question words", de: "Wie heißt du?", en: "What's your name?" },
+  { lesson: 1, topic: "Question words", de: "Wie alt bist du?", en: "How old are you?" },
+  { lesson: 1, topic: "Question words", de: "Wie ist deine Handynummer?", en: "What's your phone number?" },
+  { lesson: 1, topic: "Question words", de: "was", en: "what" },
+  { lesson: 1, topic: "Question words", de: "Was studierst du?", en: "What do you study?" },
+  { lesson: 1, topic: "Question words", de: "woher", en: "where from" },
+  { lesson: 1, topic: "Question words", de: "Woher kommst du?", en: "Where are you from?" },
+
+  { lesson: 1, topic: "Important words", de: "arbeiten", en: "to work" },
+  { lesson: 1, topic: "Important words", de: "Sie arbeitet als Kellnerin.", en: "She works as a waitress." },
+  { lesson: 1, topic: "Important words", de: "der Beruf", en: "job", plural: "die Berufe" },
+  { lesson: 1, topic: "Important words", de: "Er ist Lehrer von Beruf.", en: "He is a teacher by profession." },
+  { lesson: 1, topic: "Important words", de: "Er ist Ingenieur von Beruf.", en: "He is an engineer by profession." },
+  { lesson: 1, topic: "Important words", de: "buchstabieren", en: "to spell" },
+  { lesson: 1, topic: "Important words", de: "Buchstabieren Sie bitte!", en: "Please spell it!" },
+  { lesson: 1, topic: "Important words", de: "heißen", en: "to be called" },
+  { lesson: 1, topic: "Important words", de: "Ich heiße …", en: "I'm called …" },
+  { lesson: 1, topic: "Important words", de: "das Hobby", en: "hobby", plural: "die Hobbys" },
+  { lesson: 1, topic: "Important words", de: "Mein Hobby ist Sport.", en: "My hobby is sport." },
+  { lesson: 1, topic: "Important words", de: "Mein Hobby sind Computerspiele.", en: "My hobbies are computer games." },
+  { lesson: 1, topic: "Important words", de: "kommen", en: "to come" },
+  { lesson: 1, topic: "Important words", de: "Ich komme aus …", en: "I come from …" },
+  { lesson: 1, topic: "Important words", de: "Deutschland", en: "Germany" },
+  { lesson: 1, topic: "Important words", de: "England", en: "England" },
+  { lesson: 1, topic: "Important words", de: "Frankreich", en: "France" },
+  { lesson: 1, topic: "Important words", de: "Italien", en: "Italy" },
+  { lesson: 1, topic: "Important words", de: "Österreich", en: "Austria" },
+  { lesson: 1, topic: "Important words", de: "Bulgarien", en: "Bulgaria" },
+  { lesson: 1, topic: "Important words", de: "mögen", en: "to like" },
+  { lesson: 1, topic: "Important words", de: "Ich mag …", en: "I like …" },
+  { lesson: 1, topic: "Important words", de: "Filme", en: "films" },
+  { lesson: 1, topic: "Important words", de: "Musik", en: "music" },
+  { lesson: 1, topic: "Important words", de: "Sport", en: "sport" },
+  { lesson: 1, topic: "Important words", de: "sein", en: "to be" },
+  { lesson: 1, topic: "Important words", de: "Ich bin …", en: "I am …" },
+  { lesson: 1, topic: "Important words", de: "Mein Name ist …", en: "My name is …" },
+  { lesson: 1, topic: "Important words", de: "… Jahre alt sein", en: "to be … years old" },
+  { lesson: 1, topic: "Important words", de: "Ich bin 15 Jahre alt.", en: "I am 15 years old." },
+  { lesson: 1, topic: "Important words", de: "Er ist Schüler.", en: "He is a pupil." },
+  { lesson: 1, topic: "Important words", de: "Sie ist Schülerin.", en: "She is a pupil." },
+  { lesson: 1, topic: "Important words", de: "Er ist Student.", en: "He is a student." },
+  { lesson: 1, topic: "Important words", de: "studieren", en: "to study (at university)" },
+  { lesson: 1, topic: "Important words", de: "Ich studiere Informatik.", en: "I study computer science." },
+  { lesson: 1, topic: "Important words", de: "wohnen", en: "to live" },
+  { lesson: 1, topic: "Important words", de: "Ich wohne in Berlin.", en: "I live in Berlin." },
+  { lesson: 1, topic: "Important words", de: "ja", en: "yes" },
+  { lesson: 1, topic: "Important words", de: "nein", en: "no" },
+
+  // Lesson 2
+  { lesson: 2, topic: "School subjects", de: "das Fach", en: "subject", plural: "die Fächer" },
+  { lesson: 2, topic: "School subjects", de: "die Biologie", en: "biology" },
+  { lesson: 2, topic: "School subjects", de: "die Chemie", en: "chemistry" },
+  { lesson: 2, topic: "School subjects", de: "das Deutsch", en: "German" },
+  { lesson: 2, topic: "School subjects", de: "das Englisch", en: "English" },
+  { lesson: 2, topic: "School subjects", de: "die Erdkunde", en: "geography" },
+  { lesson: 2, topic: "School subjects", de: "die Geschichte", en: "history", plural: "die Geschichten" },
+  { lesson: 2, topic: "School subjects", de: "die Informatik", en: "computer science" },
+  { lesson: 2, topic: "School subjects", de: "die Kunst", en: "art" },
+  { lesson: 2, topic: "School subjects", de: "die Mathematik", en: "maths" },
+  { lesson: 2, topic: "School subjects", de: "die Physik", en: "physics" },
+  { lesson: 2, topic: "School subjects", de: "die Religion", en: "religion" },
+  { lesson: 2, topic: "School subjects", de: "der Sport", en: "PE" },
+
+  { lesson: 2, topic: "Days of the week", de: "der Montag", en: "Monday", plural: "die Montage" },
+  { lesson: 2, topic: "Days of the week", de: "der Dienstag", en: "Tuesday", plural: "die Dienstage" },
+  { lesson: 2, topic: "Days of the week", de: "der Mittwoch", en: "Wednesday", plural: "die Mittwoche" },
+  { lesson: 2, topic: "Days of the week", de: "der Donnerstag", en: "Thursday", plural: "die Donnerstage" },
+  { lesson: 2, topic: "Days of the week", de: "der Freitag", en: "Friday", plural: "die Freitage" },
+  { lesson: 2, topic: "Days of the week", de: "der Samstag", en: "Saturday", plural: "die Samstage" },
+  { lesson: 2, topic: "Days of the week", de: "der Sonntag", en: "Sunday", plural: "die Sonntage" },
+
+  { lesson: 2, topic: "Time", de: "beginnen", en: "to begin" },
+  { lesson: 2, topic: "Time", de: "dauern", en: "to last" },
+  { lesson: 2, topic: "Time", de: "das Ende", en: "end", plural: "die Enden" },
+  { lesson: 2, topic: "Time", de: "zu Ende sein", en: "to be over" },
+  { lesson: 2, topic: "Time", de: "halb", en: "half" },
+  { lesson: 2, topic: "Time", de: "halb neun", en: "half past eight" },
+  { lesson: 2, topic: "Time", de: "nach", en: "after" },
+  { lesson: 2, topic: "Time", de: "nach neun", en: "after nine" },
+  { lesson: 2, topic: "Time", de: "spät", en: "late" },
+  { lesson: 2, topic: "Time", de: "Wie spät ist es?", en: "What time is it?" },
+  { lesson: 2, topic: "Time", de: "die Stunde", en: "hour", plural: "die Stunden" },
+  { lesson: 2, topic: "Time", de: "die Uhr", en: "clock", plural: "die Uhren" },
+  { lesson: 2, topic: "Time", de: "um 8 Uhr", en: "at 8 o'clock" },
+  { lesson: 2, topic: "Time", de: "Um wie viel Uhr?", en: "At what time?" },
+  { lesson: 2, topic: "Time", de: "das Viertel", en: "quarter", plural: "die Viertel" },
+  { lesson: 2, topic: "Time", de: "Es ist Viertel vor drei.", en: "It's a quarter to three." },
+  { lesson: 2, topic: "Time", de: "von … bis", en: "from … to" },
+  { lesson: 2, topic: "Time", de: "vor", en: "before" },
+  { lesson: 2, topic: "Time", de: "vor eins", en: "before one" },
+  { lesson: 2, topic: "Time", de: "wann", en: "when" },
+  { lesson: 2, topic: "Time", de: "die Woche", en: "week", plural: "die Wochen" },
+  { lesson: 2, topic: "Time", de: "in der Woche", en: "during the week" },
+
+  { lesson: 2, topic: "At school", de: "die Aufgabe", en: "exercise", plural: "die Aufgaben" },
+  { lesson: 2, topic: "At school", de: "Aufgaben lösen", en: "to solve exercises" },
+  { lesson: 2, topic: "At school", de: "die Aussprache", en: "pronunciation", plural: "die Aussprachen" },
+  { lesson: 2, topic: "At school", de: "die Aussprache üben", en: "to practise pronunciation" },
+  { lesson: 2, topic: "At school", de: "das Bild", en: "picture", plural: "die Bilder" },
+  { lesson: 2, topic: "At school", de: "Bilder malen", en: "to paint pictures" },
+  { lesson: 2, topic: "At school", de: "der Computer", en: "computer", plural: "die Computer" },
+  { lesson: 2, topic: "At school", de: "am Computer arbeiten", en: "to work on the computer" },
+  { lesson: 2, topic: "At school", de: "der Dialog", en: "dialogue", plural: "die Dialoge" },
+  { lesson: 2, topic: "At school", de: "Dialoge spielen", en: "to act out dialogues" },
+  { lesson: 2, topic: "At school", de: "das Experiment", en: "experiment", plural: "die Experimente" },
+  { lesson: 2, topic: "At school", de: "Experimente machen", en: "to do experiments" },
+  { lesson: 2, topic: "At school", de: "die Gymnastik", en: "gymnastics" },
+  { lesson: 2, topic: "At school", de: "Gymnastik machen", en: "to do gymnastics" },
+  { lesson: 2, topic: "At school", de: "das Internet", en: "internet" },
+  { lesson: 2, topic: "At school", de: "im Internet surfen", en: "to surf the internet" },
+  { lesson: 2, topic: "At school", de: "das Labor", en: "lab", plural: "die Labore" },
+  { lesson: 2, topic: "At school", de: "im Labor arbeiten", en: "to work in the lab" },
+  { lesson: 2, topic: "At school", de: "die Lektüre", en: "reading text", plural: "die Lektüren" },
+  { lesson: 2, topic: "At school", de: "über Lektüren diskutieren", en: "to discuss texts" },
+  { lesson: 2, topic: "At school", de: "lernen", en: "to learn" },
+  { lesson: 2, topic: "At school", de: "die Literatur", en: "literature" },
+  { lesson: 2, topic: "At school", de: "Literatur lesen", en: "to read literature" },
+  { lesson: 2, topic: "At school", de: "malen", en: "to paint" },
+  { lesson: 2, topic: "At school", de: "programmieren", en: "to program" },
+  { lesson: 2, topic: "At school", de: "rechnen", en: "to calculate" },
+  { lesson: 2, topic: "At school", de: "der Satz", en: "sentence", plural: "die Sätze" },
+  { lesson: 2, topic: "At school", de: "einen Satz bilden", en: "to make a sentence" },
+  { lesson: 2, topic: "At school", de: "der Text", en: "text", plural: "die Texte" },
+  { lesson: 2, topic: "At school", de: "turnen", en: "to do gym exercises" },
+  { lesson: 2, topic: "At school", de: "die Vokabel", en: "vocabulary word", plural: "die Vokabeln" },
+  { lesson: 2, topic: "At school", de: "Vokabeln lernen", en: "to learn vocabulary" },
+  { lesson: 2, topic: "At school", de: "der Volleyball", en: "volleyball" },
+  { lesson: 2, topic: "At school", de: "Volleyball spielen", en: "to play volleyball" },
+  { lesson: 2, topic: "At school", de: "zeichnen", en: "to draw" },
+
+  { lesson: 2, topic: "School things", de: "der Bleistift", en: "pencil", plural: "die Bleistifte" },
+  { lesson: 2, topic: "School things", de: "das Buch", en: "book", plural: "die Bücher" },
+  { lesson: 2, topic: "School things", de: "das Federmäppchen", en: "pencil case", plural: "die Federmäppchen" },
+  { lesson: 2, topic: "School things", de: "das Heft", en: "exercise book", plural: "die Hefte" },
+  { lesson: 2, topic: "School things", de: "der Kugelschreiber", en: "pen", plural: "die Kugelschreiber" },
+  { lesson: 2, topic: "School things", de: "das Lineal", en: "ruler", plural: "die Lineale" },
+  { lesson: 2, topic: "School things", de: "das Notizbuch", en: "notebook", plural: "die Notizbücher" },
+  { lesson: 2, topic: "School things", de: "der Ordner", en: "folder", plural: "die Ordner" },
+  { lesson: 2, topic: "School things", de: "der Radiergummi", en: "eraser", plural: "die Radiergummis" },
+  { lesson: 2, topic: "School things", de: "die Schultasche", en: "school bag", plural: "die Schultaschen" },
+  { lesson: 2, topic: "School things", de: "der Spitzer", en: "pencil sharpener", plural: "die Spitzer" },
+  { lesson: 2, topic: "School things", de: "das Tablet", en: "tablet", plural: "die Tablets" },
+  { lesson: 2, topic: "School things", de: "der Taschenrechner", en: "calculator", plural: "die Taschenrechner" },
+  { lesson: 2, topic: "School things", de: "die Turnhose", en: "gym shorts", plural: "die Turnhosen" },
+  { lesson: 2, topic: "School things", de: "die Turnschuhe", en: "trainers", plural: "only plural" },
+  { lesson: 2, topic: "School things", de: "der USB-Stick", en: "USB stick", plural: "die USB-Sticks" },
+  { lesson: 2, topic: "School things", de: "der Zeichenblock", en: "sketch pad", plural: "die Zeichenblöcke" },
+  { lesson: 2, topic: "School things", de: "der Zirkel", en: "compass", plural: "die Zirkel" },
+
+  { lesson: 2, topic: "Adjectives", de: "blöd", en: "stupid" },
+  { lesson: 2, topic: "Adjectives", de: "cool", en: "cool" },
+  { lesson: 2, topic: "Adjectives", de: "doof", en: "dumb" },
+  { lesson: 2, topic: "Adjectives", de: "interessant", en: "interesting" },
+  { lesson: 2, topic: "Adjectives", de: "klasse", en: "first-class" },
+  { lesson: 2, topic: "Adjectives", de: "langweilig", en: "boring" },
+  { lesson: 2, topic: "Adjectives", de: "leicht", en: "easy" },
+  { lesson: 2, topic: "Adjectives", de: "nötig", en: "necessary" },
+  { lesson: 2, topic: "Adjectives", de: "schwer", en: "hard" },
+  { lesson: 2, topic: "Adjectives", de: "schwierig", en: "difficult" },
+  { lesson: 2, topic: "Adjectives", de: "toll", en: "amazing" },
+  { lesson: 2, topic: "Adjectives", de: "unnötig", en: "unnecessary" },
+
+  { lesson: 2, topic: "School rooms", de: "die Aula", en: "assembly hall", plural: "die Aulen" },
+  { lesson: 2, topic: "School rooms", de: "die Bibliothek", en: "library", plural: "die Bibliotheken" },
+  { lesson: 2, topic: "School rooms", de: "die Cafeteria", en: "cafeteria", plural: "die Cafeterias" },
+  { lesson: 2, topic: "School rooms", de: "das Chemielabor", en: "chemistry lab", plural: "die Chemielabore" },
+  { lesson: 2, topic: "School rooms", de: "der Informatikraum", en: "computer room", plural: "die Informatikräume" },
+  { lesson: 2, topic: "School rooms", de: "das Lehrerzimmer", en: "staff room", plural: "die Lehrerzimmer" },
+  { lesson: 2, topic: "School rooms", de: "das Sekretariat", en: "school office", plural: "die Sekretariate" },
+  { lesson: 2, topic: "School rooms", de: "die Sporthalle", en: "sports hall", plural: "die Sporthallen" },
+  { lesson: 2, topic: "School rooms", de: "die Toilette", en: "toilet", plural: "die Toiletten" },
+  { lesson: 2, topic: "School rooms", de: "die Treppe", en: "stairs", plural: "die Treppen" },
+
+  { lesson: 2, topic: "Places", de: "das Erdgeschoss", en: "ground floor", plural: "die Erdgeschosse" },
+  { lesson: 2, topic: "Places", de: "im Erdgeschoss", en: "on the ground floor" },
+  { lesson: 2, topic: "Places", de: "der Stock", en: "floor", plural: "die Stockwerke" },
+  { lesson: 2, topic: "Places", de: "im ersten Stock", en: "on the first floor" },
+  { lesson: 2, topic: "Places", de: "links", en: "on the left" },
+  { lesson: 2, topic: "Places", de: "oben", en: "upstairs" },
+  { lesson: 2, topic: "Places", de: "rechts", en: "on the right" },
+  { lesson: 2, topic: "Places", de: "unten", en: "downstairs" },
+
+  { lesson: 2, topic: "Important words", de: "brauchen", en: "to need" },
+  { lesson: 2, topic: "Important words", de: "finden", en: "to find" },
+  { lesson: 2, topic: "Important words", de: "Wie findest du das Fach?", en: "What do you think of the subject?" },
+  { lesson: 2, topic: "Important words", de: "Ich finde das Fach langweilig.", en: "I find the subject boring." },
+  { lesson: 2, topic: "Important words", de: "der Geldbeutel", en: "wallet", plural: "die Geldbeutel" },
+  { lesson: 2, topic: "Important words", de: "haben", en: "to have" },
+  { lesson: 2, topic: "Important words", de: "die Pausenbrotbox", en: "lunch box", plural: "die Pausenbrotboxen" },
+  { lesson: 2, topic: "Important words", de: "die Schule", en: "school", plural: "die Schulen" },
+  { lesson: 2, topic: "Important words", de: "Spaß machen", en: "to be fun" },
+  { lesson: 2, topic: "Important words", de: "Das macht mir Spaß.", en: "I enjoy that." },
+  { lesson: 2, topic: "Important words", de: "der Stundenplan", en: "timetable", plural: "die Stundenpläne" },
+  { lesson: 2, topic: "Important words", de: "suchen", en: "to look for" },
+  { lesson: 2, topic: "Important words", de: "der Unterricht", en: "lessons" },
+  { lesson: 2, topic: "Important words", de: "die Zahl", en: "number", plural: "die Zahlen" },
+
+  // Lesson 3
+  { lesson: 3, topic: "Food", de: "der Apfel", en: "apple", plural: "die Äpfel" },
+  { lesson: 3, topic: "Food", de: "die Banane", en: "banana", plural: "die Bananen" },
+  { lesson: 3, topic: "Food", de: "die Bratwurst", en: "fried sausage", plural: "die Bratwürste" },
+  { lesson: 3, topic: "Food", de: "das Brot", en: "bread", plural: "die Brote" },
+  { lesson: 3, topic: "Food", de: "das Brötchen", en: "bread roll", plural: "die Brötchen" },
+  { lesson: 3, topic: "Food", de: "die Butter", en: "butter" },
+  { lesson: 3, topic: "Food", de: "das Ei", en: "egg", plural: "die Eier" },
+  { lesson: 3, topic: "Food", de: "der Fisch", en: "fish", plural: "die Fische" },
+  { lesson: 3, topic: "Food", de: "das Fleisch", en: "meat" },
+  { lesson: 3, topic: "Food", de: "das Gemüse", en: "vegetables" },
+  { lesson: 3, topic: "Food", de: "die Gurke", en: "cucumber", plural: "die Gurken" },
+  { lesson: 3, topic: "Food", de: "der Hamburger", en: "hamburger", plural: "die Hamburger" },
+  { lesson: 3, topic: "Food", de: "der Honig", en: "honey" },
+  { lesson: 3, topic: "Food", de: "der Joghurt", en: "yoghurt", plural: "die Joghurts" },
+  { lesson: 3, topic: "Food", de: "die Kartoffel", en: "potato", plural: "die Kartoffeln" },
+  { lesson: 3, topic: "Food", de: "der Kaffee", en: "coffee", plural: "die Kaffees" },
+  { lesson: 3, topic: "Food", de: "der Kakao", en: "cocoa", plural: "die Kakaos" },
+  { lesson: 3, topic: "Food", de: "der Käse", en: "cheese", plural: "die Käse" },
+  { lesson: 3, topic: "Food", de: "die Konfitüre", en: "jam", plural: "die Konfitüren" },
+  { lesson: 3, topic: "Food", de: "das Kotelett", en: "chop", plural: "die Koteletts" },
+  { lesson: 3, topic: "Food", de: "der Kuchen", en: "cake", plural: "die Kuchen" },
+  { lesson: 3, topic: "Food", de: "das Mehl", en: "flour" },
+  { lesson: 3, topic: "Food", de: "die Milch", en: "milk" },
+  { lesson: 3, topic: "Food", de: "der Milchreis", en: "rice pudding" },
+  { lesson: 3, topic: "Food", de: "das Obst", en: "fruit" },
+  { lesson: 3, topic: "Food", de: "der Paprika", en: "pepper", plural: "die Paprika" },
+  { lesson: 3, topic: "Food", de: "der Pfannkuchen", en: "pancake", plural: "die Pfannkuchen" },
+  { lesson: 3, topic: "Food", de: "die Pizza", en: "pizza", plural: "die Pizzas" },
+  { lesson: 3, topic: "Food", de: "die Pommes frites", en: "chips", plural: "only plural" },
+  { lesson: 3, topic: "Food", de: "das Rührei", en: "scrambled eggs", plural: "die Rühreier" },
+  { lesson: 3, topic: "Food", de: "der Saft", en: "juice", plural: "die Säfte" },
+  { lesson: 3, topic: "Food", de: "der Salat", en: "salad", plural: "die Salate" },
+  { lesson: 3, topic: "Food", de: "die Salzstange", en: "pretzel stick", plural: "die Salzstangen" },
+  { lesson: 3, topic: "Food", de: "der Schinken", en: "ham", plural: "die Schinken" },
+  { lesson: 3, topic: "Food", de: "das Schnitzel", en: "schnitzel", plural: "die Schnitzel" },
+  { lesson: 3, topic: "Food", de: "die Schokolade", en: "chocolate", plural: "die Schokoladen" },
+  { lesson: 3, topic: "Food", de: "der Schokoriegel", en: "chocolate bar", plural: "die Schokoriegel" },
+  { lesson: 3, topic: "Food", de: "die Soße", en: "sauce", plural: "die Soßen" },
+  { lesson: 3, topic: "Food", de: "das Spiegelei", en: "fried egg", plural: "die Spiegeleier" },
+  { lesson: 3, topic: "Food", de: "das Steak", en: "steak", plural: "die Steaks" },
+  { lesson: 3, topic: "Food", de: "die Suppe", en: "soup", plural: "die Suppen" },
+  { lesson: 3, topic: "Food", de: "die Süßigkeiten", en: "sweets", plural: "only plural" },
+  { lesson: 3, topic: "Food", de: "der Tee", en: "tea", plural: "die Tees" },
+  { lesson: 3, topic: "Food", de: "die Tomate", en: "tomato", plural: "die Tomaten" },
+  { lesson: 3, topic: "Food", de: "die Wurst", en: "sausage", plural: "die Würste" },
+  { lesson: 3, topic: "Food", de: "der Zucker", en: "sugar" },
+
+  { lesson: 3, topic: "Meals", de: "die Mahlzeit", en: "meal", plural: "die Mahlzeiten" },
+  { lesson: 3, topic: "Meals", de: "das Frühstück", en: "breakfast", plural: "die Frühstücke" },
+  { lesson: 3, topic: "Meals", de: "zum Frühstück", en: "for breakfast" },
+  { lesson: 3, topic: "Meals", de: "frühstücken", en: "to have breakfast" },
+  { lesson: 3, topic: "Meals", de: "das Mittagessen", en: "lunch", plural: "die Mittagessen" },
+  { lesson: 3, topic: "Meals", de: "zu Mittag essen", en: "to have lunch" },
+  { lesson: 3, topic: "Meals", de: "das Abendessen", en: "dinner", plural: "die Abendessen" },
+  { lesson: 3, topic: "Meals", de: "zu Abend essen", en: "to have dinner" },
+
+  { lesson: 3, topic: "Times of day", de: "der Morgen", en: "morning", plural: "die Morgen" },
+  { lesson: 3, topic: "Times of day", de: "am Morgen", en: "in the morning" },
+  { lesson: 3, topic: "Times of day", de: "der Mittag", en: "noon", plural: "die Mittage" },
+  { lesson: 3, topic: "Times of day", de: "am Mittag", en: "at noon" },
+  { lesson: 3, topic: "Times of day", de: "der Abend", en: "evening", plural: "die Abende" },
+  { lesson: 3, topic: "Times of day", de: "am Abend", en: "in the evening" },
+
+  { lesson: 3, topic: "Shops", de: "die Bäckerei", en: "bakery", plural: "die Bäckereien" },
+  { lesson: 3, topic: "Shops", de: "in der Bäckerei", en: "at the bakery" },
+  { lesson: 3, topic: "Shops", de: "der Markt", en: "market", plural: "die Märkte" },
+  { lesson: 3, topic: "Shops", de: "auf dem Markt", en: "at the market" },
+  { lesson: 3, topic: "Shops", de: "die Metzgerei", en: "butcher's shop", plural: "die Metzgereien" },
+  { lesson: 3, topic: "Shops", de: "in der Metzgerei", en: "at the butcher's" },
+  { lesson: 3, topic: "Shops", de: "der Supermarkt", en: "supermarket", plural: "die Supermärkte" },
+  { lesson: 3, topic: "Shops", de: "im Supermarkt", en: "at the supermarket" },
+  { lesson: 3, topic: "Shops", de: "der Tante-Emma-Laden", en: "corner shop", plural: "die Tante-Emma-Läden" },
+  { lesson: 3, topic: "Shops", de: "im Tante-Emma-Laden", en: "at the corner shop" },
+
+  { lesson: 3, topic: "Places to eat", de: "das Café", en: "café", plural: "die Cafés" },
+  { lesson: 3, topic: "Places to eat", de: "im Café", en: "at the café" },
+  { lesson: 3, topic: "Places to eat", de: "die Imbissbude", en: "snack bar", plural: "die Imbissbuden" },
+  { lesson: 3, topic: "Places to eat", de: "an der Imbissbude", en: "at the snack bar" },
+  { lesson: 3, topic: "Places to eat", de: "die Mensa", en: "canteen", plural: "die Mensen" },
+  { lesson: 3, topic: "Places to eat", de: "in der Mensa", en: "in the canteen" },
+  { lesson: 3, topic: "Places to eat", de: "die Pizzeria", en: "pizzeria", plural: "die Pizzerias" },
+  { lesson: 3, topic: "Places to eat", de: "in der Pizzeria", en: "at the pizzeria" },
+  { lesson: 3, topic: "Places to eat", de: "das Restaurant", en: "restaurant", plural: "die Restaurants" },
+  { lesson: 3, topic: "Places to eat", de: "im Restaurant", en: "at the restaurant" },
+
+  { lesson: 3, topic: "Taste", de: "bitter", en: "bitter" },
+  { lesson: 3, topic: "Taste", de: "fade", en: "bland" },
+  { lesson: 3, topic: "Taste", de: "fett", en: "fatty" },
+  { lesson: 3, topic: "Taste", de: "mager", en: "lean" },
+  { lesson: 3, topic: "Taste", de: "mild", en: "mild" },
+  { lesson: 3, topic: "Taste", de: "pikant", en: "savoury" },
+  { lesson: 3, topic: "Taste", de: "sauer", en: "sour" },
+  { lesson: 3, topic: "Taste", de: "salzig", en: "salty" },
+  { lesson: 3, topic: "Taste", de: "scharf", en: "hot (spicy)" },
+  { lesson: 3, topic: "Taste", de: "süß", en: "sweet" },
+  { lesson: 3, topic: "Taste", de: "weich", en: "soft" },
+  { lesson: 3, topic: "Taste", de: "würzig", en: "well-seasoned" },
+
+  { lesson: 3, topic: "Important words", de: "alles", en: "everything" },
+  { lesson: 3, topic: "Important words", de: "Das ist alles.", en: "That's all." },
+  { lesson: 3, topic: "Important words", de: "bestellen", en: "to order" },
+  { lesson: 3, topic: "Important words", de: "essen", en: "to eat" },
+  { lesson: 3, topic: "Important words", de: "das Essen", en: "food" },
+  { lesson: 3, topic: "Important words", de: "etwas", en: "something" },
+  { lesson: 3, topic: "Important words", de: "Möchten Sie noch etwas?", en: "Would you like anything else?" },
+  { lesson: 3, topic: "Important words", de: "gern", en: "gladly" },
+  { lesson: 3, topic: "Important words", de: "Ich hätte gern …", en: "I would like …" },
+  { lesson: 3, topic: "Important words", de: "gesund", en: "healthy" },
+  { lesson: 3, topic: "Important words", de: "das Haus", en: "house", plural: "die Häuser" },
+  { lesson: 3, topic: "Important words", de: "zu Hause", en: "at home" },
+  { lesson: 3, topic: "Important words", de: "immer", en: "always" },
+  { lesson: 3, topic: "Important words", de: "kalt", en: "cold" },
+  { lesson: 3, topic: "Important words", de: "kaufen", en: "to buy" },
+  { lesson: 3, topic: "Important words", de: "kochen", en: "to cook" },
+  { lesson: 3, topic: "Important words", de: "kosten", en: "to cost" },
+  { lesson: 3, topic: "Important words", de: "Was kostet das?", en: "How much is it?" },
+  { lesson: 3, topic: "Important words", de: "lange", en: "for a long time" },
+  { lesson: 3, topic: "Important words", de: "das Lieblingsessen", en: "favourite food" },
+  { lesson: 3, topic: "Important words", de: "das Lieblingsgetränk", en: "favourite drink", plural: "die Lieblingsgetränke" },
+  { lesson: 3, topic: "Important words", de: "oft", en: "often" },
+  { lesson: 3, topic: "Important words", de: "selten", en: "rarely" },
+  { lesson: 3, topic: "Important words", de: "trinken", en: "to drink" },
+  { lesson: 3, topic: "Important words", de: "der Vegetarier", en: "vegetarian", plural: "die Vegetarier" },
+  { lesson: 3, topic: "Important words", de: "warm", en: "warm" },
+  { lesson: 3, topic: "Important words", de: "wünschen", en: "to wish" },
+  { lesson: 3, topic: "Important words", de: "Was wünschen Sie?", en: "What would you like?" },
+
+  // Lesson 4
+  { lesson: 4, topic: "Family", de: "der Bruder", en: "brother", plural: "die Brüder" },
+  { lesson: 4, topic: "Family", de: "die Schwester", en: "sister", plural: "die Schwestern" },
+  { lesson: 4, topic: "Family", de: "die Zwillingsschwester", en: "twin sister", plural: "die Zwillingsschwestern" },
+  { lesson: 4, topic: "Family", de: "das Einzelkind", en: "only child", plural: "die Einzelkinder" },
+  { lesson: 4, topic: "Family", de: "die Geschwister", en: "siblings", plural: "only plural" },
+  { lesson: 4, topic: "Family", de: "die Eltern", en: "parents", plural: "only plural" },
+  { lesson: 4, topic: "Family", de: "der Vater", en: "father", plural: "die Väter" },
+  { lesson: 4, topic: "Family", de: "die Mutter", en: "mother", plural: "die Mütter" },
+  { lesson: 4, topic: "Family", de: "der Sohn", en: "son", plural: "die Söhne" },
+  { lesson: 4, topic: "Family", de: "die Tochter", en: "daughter", plural: "die Töchter" },
+  { lesson: 4, topic: "Family", de: "der Cousin", en: "cousin (boy)", plural: "die Cousins" },
+  { lesson: 4, topic: "Family", de: "die Cousine", en: "cousin (girl)", plural: "die Cousinen" },
+  { lesson: 4, topic: "Family", de: "die Großeltern", en: "grandparents", plural: "only plural" },
+  { lesson: 4, topic: "Family", de: "die Großmutter", en: "grandmother", plural: "die Großmütter" },
+  { lesson: 4, topic: "Family", de: "der Großvater", en: "grandfather", plural: "die Großväter" },
+  { lesson: 4, topic: "Family", de: "der Onkel", en: "uncle", plural: "die Onkel" },
+  { lesson: 4, topic: "Family", de: "die Tante", en: "aunt", plural: "die Tanten" },
+  { lesson: 4, topic: "Family", de: "die Familie", en: "family", plural: "die Familien" },
+
+  { lesson: 4, topic: "Pets", de: "der Hamster", en: "hamster", plural: "die Hamster" },
+  { lesson: 4, topic: "Pets", de: "der Hund", en: "dog", plural: "die Hunde" },
+  { lesson: 4, topic: "Pets", de: "der Kanarienvogel", en: "canary", plural: "die Kanarienvögel" },
+  { lesson: 4, topic: "Pets", de: "das Kaninchen", en: "rabbit", plural: "die Kaninchen" },
+  { lesson: 4, topic: "Pets", de: "die Katze", en: "cat", plural: "die Katzen" },
+  { lesson: 4, topic: "Pets", de: "der Labrador", en: "labrador", plural: "die Labradore" },
+  { lesson: 4, topic: "Pets", de: "das Meerschweinchen", en: "guinea pig", plural: "die Meerschweinchen" },
+  { lesson: 4, topic: "Pets", de: "das Tier", en: "animal", plural: "die Tiere" }
+];
