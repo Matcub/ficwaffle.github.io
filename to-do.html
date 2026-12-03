@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>To-do list</title>
-  <link rel="stylesheet" href="CSS/firststyle.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -51,39 +51,6 @@
     <span class="task">To-do list</span>
   </div>
 
-  <script>
-    const input = document.getElementById("task");
-    const list = document.getElementById("list");
-
-    function addTask() {
-      if (input.value === "") {
-        alert("Please write a task first.");
-        return;
-      }
-
-      const li = document.createElement("li");
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-
-      checkbox.addEventListener("change", () => {
-        li.classList.toggle("done");
-      });
-
-      li.appendChild(checkbox);
-      li.append(" " + input.value);
-      list.appendChild(li);
-
-      input.value = "";
-      document.getElementById("count").textContent = "Tasks: " + list.children.length;
-    }
-
-    document.getElementById("add").addEventListener("click", addTask);
-
-    input.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        addTask();
-      }
-    });
-  </script>
+  <script src="todo.js"></script>
 </body>
 </html>

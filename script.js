@@ -1,8 +1,7 @@
 // ===== Things the page remembers =====
-let mode = "cards";       // which tab is open
+let mode = "cards";       // which mode is open
 let lesson = "all";       // which lesson is chosen
 let current = null;       // the word that is on the screen now
-let showAnswer = false;   // is the flashcard turned over?
 let answered = false;     // has the user answered the question?
 let options = [];         // the 4 answers in the quiz
 
@@ -17,10 +16,13 @@ const titles = {
   dictionary: "Dictionary"
 };
 
-const content = document.getElementById("content");
-
 
 // ===== Small helper functions =====
+
+// Find an element on the page by its id
+function get(id) {
+  return document.getElementById(id);
+}
 
 // All words from the chosen lesson
 function lessonWords() {
@@ -46,24 +48,28 @@ function saveProgress() {
 }
 
 function updateStatus() {
-  document.getElementById("status").textContent = "Learned: " + learned.length + " of " + words.length + " words";
+  get("status").textContent = "Learned: " + learned.length + " of " + words.length + " words";
 }
 
-// The text above the word, for example "Lesson 3 - Food"
-function wordInfo() {
-  return '<p class="small">Lesson ' + current.lesson + ' - ' + current.topic + '</p>';
+// Show "Correct!" or "Wrong!" and the Next button
+function showResult(isRight, text) {
+  answered = true;
+  get("message").textContent = text;
+  get("message").className = isRight ? "correct" : "wrong";
+  get("next").hidden = false;
 }
 
 
-// ===== Changing tabs and lessons =====
+// ===== Changing modes and lessons =====
 
 function openMode(newMode) {
   mode = newMode;
-  document.getElementById("title").textContent = titles[mode];
+  get("title").textContent = titles[mode];
 
-  // Make the right tab look selected
+  // Select the right tab and show only the right mode
   for (const name in titles) {
-    document.getElementById("tab-" + name).classList.toggle("active", name === mode);
+    get("tab-" + name).classList.toggle("active", name === mode);
+    get("mode-" + name).hidden = name !== mode;
   }
 
   showWindow();
@@ -72,14 +78,15 @@ function openMode(newMode) {
 }
 
 function changeLesson() {
-  lesson = document.getElementById("lesson").value;
+  lesson = get("lesson").value;
   nextWord();
 }
 
 // Pick a new word and show it
 function nextWord() {
-  showAnswer = false;
   answered = false;
+  get("message").textContent = "";
+  get("next").hidden = true;
 
   let list = lessonWords();
   if (mode === "articles") {
@@ -87,52 +94,37 @@ function nextWord() {
   }
   current = randomWord(list);
 
-  if (mode === "quiz") {
-    makeOptions();
+  // The grey line above the word, for example "Lesson 3 - Food"
+  for (const info of document.querySelectorAll(".info")) {
+    info.textContent = "Lesson " + current.lesson + " - " + current.topic;
   }
-  draw();
-}
 
-function draw() {
-  if (mode === "cards") drawCard();
-  if (mode === "quiz") drawQuiz("");
-  if (mode === "write") drawWrite("");
-  if (mode === "articles") drawArticles("");
+  if (mode === "cards") showCard();
+  if (mode === "quiz") showQuiz();
+  if (mode === "write") showWrite();
+  if (mode === "articles") showArticles();
   if (mode === "dictionary") drawDictionary();
 }
 
 
 // ===== Flashcards =====
 
-function drawCard() {
-  let back = '<p class="small">Click the card to see the answer</p>';
-  if (showAnswer) {
-    back = '<p class="answer">' + current.en + '</p>';
-    if (current.plural) {
-      back += '<p>Plural: ' + current.plural + '</p>';
-    }
-  }
+function showCard() {
+  get("card-word").textContent = current.de;
+  get("card-answer").textContent = current.en;
+  get("card-plural").textContent = current.plural ? "Plural: " + current.plural : "";
+  turnCard(false);
+}
 
-  let cardClass = "card";
-  if (showAnswer) {
-    cardClass = "card flipped";
-  }
-
-  content.innerHTML =
-    '<div class="' + cardClass + '" onclick="flipCard()">' +
-      wordInfo() +
-      '<p class="word">' + current.de + '</p>' +
-      back +
-    '</div>' +
-    '<div class="buttons">' +
-      '<button onclick="nextWord()">I don\'t know</button>' +
-      '<button onclick="knowWord()">I know it</button>' +
-    '</div>';
+// Show the front (false) or the back (true) of the card
+function turnCard(back) {
+  get("card-hint").hidden = back;
+  get("card-back").hidden = !back;
+  get("card").classList.toggle("flipped", back);
 }
 
 function flipCard() {
-  showAnswer = !showAnswer;
-  drawCard();
+  turnCard(get("card-back").hidden);
 }
 
 function knowWord() {
@@ -146,8 +138,8 @@ function knowWord() {
 
 // ===== Quiz =====
 
-// The right answer plus 3 wrong answers, in random order
-function makeOptions() {
+function showQuiz() {
+  // The right answer plus 3 wrong answers, in random order
   options = [current];
   while (options.length < 4) {
     const word = randomWord(words);
@@ -156,108 +148,68 @@ function makeOptions() {
     }
   }
   options.sort(() => Math.random() - 0.5);
-}
 
-function drawQuiz(message) {
-  let buttons = "";
-  for (let i = 0; i < options.length; i++) {
-    buttons += '<button class="option" onclick="checkQuiz(' + i + ')">' + options[i].en + '</button>';
+  get("quiz-word").textContent = current.de;
+  const buttons = document.querySelectorAll(".option");
+  for (let i = 0; i < 4; i++) {
+    buttons[i].textContent = options[i].en;
   }
-
-  content.innerHTML =
-    wordInfo() +
-    '<p class="word">' + current.de + '</p>' +
-    '<p>What does it mean?</p>' +
-    buttons +
-    '<p>' + message + '</p>' +
-    nextButton();
 }
 
 function checkQuiz(number) {
   if (answered) return;
-  answered = true;
 
   if (options[number] === current) {
-    drawQuiz('<span class="correct">Correct!</span>');
+    showResult(true, "Correct!");
   } else {
-    drawQuiz('<span class="wrong">Wrong! The answer is: ' + current.en + '</span>');
+    showResult(false, "Wrong! The answer is: " + current.en);
   }
-}
-
-// The "Next" button is shown only after the user answers
-function nextButton() {
-  if (answered) {
-    return '<button class="next" onclick="nextWord()">Next</button>';
-  }
-  return "";
 }
 
 
 // ===== Write =====
 
-function drawWrite(message) {
-  let tip = "Write it in German";
-  if (isNoun(current)) {
-    tip = "Write it in German with der, die or das";
-  }
-
-  content.innerHTML =
-    wordInfo() +
-    '<p class="word">' + current.en + '</p>' +
-    '<p>' + tip + '</p>' +
-    '<input id="answer" onkeydown="if (event.key === \'Enter\') checkWrite()"> ' +
-    '<button class="next" onclick="checkWrite()">Check</button>' +
-    '<p>' + message + '</p>' +
-    nextButton();
-
-  document.getElementById("answer").focus();
+function showWrite() {
+  get("write-word").textContent = current.en;
+  get("write-tip").textContent = isNoun(current) ? "Write it in German with der, die or das" : "Write it in German";
+  get("answer").value = "";
+  get("answer").focus();
 }
 
 function checkWrite() {
+  // After answering, Enter or Check goes to the next word
   if (answered) {
     nextWord();
     return;
   }
 
-  const typed = document.getElementById("answer").value.trim();
+  const typed = get("answer").value.trim();
   if (typed === "") return;
-  answered = true;
 
   if (typed.toLowerCase() === current.de.toLowerCase()) {
-    drawWrite('<span class="correct">Correct! ' + current.de + '</span>');
+    showResult(true, "Correct! " + current.de);
   } else {
-    drawWrite('<span class="wrong">Wrong! You wrote "' + typed + '". The answer is: ' + current.de + '</span>');
+    showResult(false, 'Wrong! You wrote "' + typed + '". The answer is: ' + current.de);
   }
 }
 
 
 // ===== der, die or das =====
 
-function drawArticles(message) {
+function showArticles() {
   const noun = current.de.slice(4);    // the word without "der ", "die " or "das "
-
-  content.innerHTML =
-    wordInfo() +
-    '<p class="word">___ ' + noun + '</p>' +
-    '<p>' + current.en + '</p>' +
-    '<div class="buttons">' +
-      '<button onclick="checkArticle(\'der\')">der</button>' +
-      '<button onclick="checkArticle(\'die\')">die</button>' +
-      '<button onclick="checkArticle(\'das\')">das</button>' +
-    '</div>' +
-    '<p>' + message + '</p>' +
-    nextButton();
+  get("articles-word").textContent = "___ " + noun;
+  get("articles-english").textContent = current.en;
 }
 
 function checkArticle(article) {
   if (answered) return;
-  answered = true;
 
   const rightArticle = current.de.slice(0, 3);
   if (article === rightArticle) {
-    drawArticles('<span class="correct">Correct! ' + current.de + '</span>');
+    showResult(true, "Correct! " + current.de);
   } else {
-    drawArticles('<span class="wrong">Wrong! It is: ' + current.de + '</span>');
+    showResult(false, "Wrong! It is: " + current.de);
   }
 }
 
@@ -265,67 +217,58 @@ function checkArticle(article) {
 // ===== Dictionary =====
 
 function drawDictionary() {
-  content.innerHTML =
-    '<input id="search" placeholder="Search..." oninput="drawRows()">' +
-    '<table>' +
-      '<thead><tr><th>German</th><th>Plural</th><th>English</th></tr></thead>' +
-      '<tbody id="rows"></tbody>' +
-    '</table>';
-  drawRows();
-}
-
-function drawRows() {
-  const text = document.getElementById("search").value.toLowerCase();
-  let rows = "";
+  const text = get("search").value.toLowerCase();
+  const rows = get("rows");
+  rows.innerHTML = "";    // remove the old rows
 
   for (const word of lessonWords()) {
     if (word.de.toLowerCase().includes(text) || word.en.toLowerCase().includes(text)) {
-      let rowClass = "";
+      const row = rows.insertRow();
+      row.insertCell().textContent = word.de;
+      row.insertCell().textContent = word.plural || "";
+      row.insertCell().textContent = word.en;
       if (learned.includes(word.de)) {
-        rowClass = "learned";
+        row.className = "learned";
       }
-      rows += '<tr class="' + rowClass + '"><td>' + word.de + '</td><td>' + (word.plural || "") + '</td><td>' + word.en + '</td></tr>';
     }
   }
-
-  document.getElementById("rows").innerHTML = rows;
 }
 
 
 // ===== Window, start menu, recycle bin and clock =====
 
 function showWindow() {
-  document.getElementById("window").style.display = "flex";
+  get("window").style.display = "flex";
 }
 
 function hideWindow() {
-  document.getElementById("window").style.display = "none";
+  get("window").style.display = "none";
 }
 
 function maximizeWindow() {
-  document.getElementById("window").classList.toggle("maximized");
+  get("window").classList.toggle("maximized");
 }
 
 function toggleStartMenu() {
-  document.getElementById("start-menu").classList.toggle("open");
+  get("start-menu").classList.toggle("open");
 }
 
 function closeStartMenu() {
-  document.getElementById("start-menu").classList.remove("open");
+  get("start-menu").classList.remove("open");
 }
 
 function resetProgress() {
   if (confirm("Empty the Recycle Bin? All your learned words will be deleted.")) {
     learned = [];
     saveProgress();
-    draw();
+    drawDictionary();
   }
 }
 
 function updateClock() {
   const now = new Date();
   const minutes = String(now.getMinutes()).padStart(2, "0");
-  document.getElementById("clock").textContent = now.getHours() + ":" + minutes;
+  get("clock").textContent = now.getHours() + ":" + minutes;
 }
 
 

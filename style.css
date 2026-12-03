@@ -1,3 +1,5 @@
+/* One stylesheet for every page: it makes the site look like Windows XP */
+
 /* ===== Page and wallpaper ===== */
 body {
   margin: 0;
@@ -11,6 +13,12 @@ body {
 button {
   font-family: inherit;
   cursor: pointer;
+}
+
+input {
+  padding: 6px;
+  font-size: 16px;
+  border: 1px solid #7f9db9;
 }
 
 /* ===== Desktop icons ===== */
@@ -83,6 +91,8 @@ button {
 }
 
 .title-button {
+  display: inline-block;
+  box-sizing: border-box;
   width: 22px;
   height: 22px;
   margin-left: 2px;
@@ -90,6 +100,9 @@ button {
   border-radius: 3px;
   color: white;
   font-weight: bold;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
   background: #2263d5;
 }
 
@@ -97,7 +110,115 @@ button {
   background: #e0442b;
 }
 
-/* ===== Tabs ===== */
+.status-bar {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-top: 1px solid #aca899;
+}
+
+/* ===== Menu bar (Home and To-do pages) ===== */
+nav ul {
+  display: flex;
+  margin: 0;
+  padding: 2px 4px;
+  list-style: none;
+  border-bottom: 1px solid #aca899;
+}
+
+nav a {
+  display: block;
+  padding: 4px 10px;
+  color: black;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: #316ac5;
+  color: white;
+}
+
+/* ===== White area inside the window ===== */
+.main {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 20px;
+  background: white;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #0c32a0;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+/* ===== Home page: the two programs ===== */
+.programs {
+  display: flex;
+  gap: 16px;
+}
+
+.program {
+  width: 240px;
+  padding: 10px;
+  color: black;
+  text-decoration: none;
+}
+
+.program:hover {
+  background: #e8f0fc;
+}
+
+.program img {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  border: 1px solid #919b9c;
+}
+
+.program b {
+  display: block;
+  color: #0c32a0;
+}
+
+/* ===== To-do page ===== */
+#task {
+  width: 300px;
+  font-size: 15px;
+}
+
+#add {
+  padding: 6px 18px;
+  font-size: 14px;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(white, #ece9d8);
+}
+
+#list {
+  min-height: 120px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #7f9db9;
+}
+
+#list li {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.done {
+  color: gray;
+  text-decoration: line-through;
+}
+
+/* ===== Flashcards page: tabs ===== */
 .tabs {
   display: flex;
   gap: 2px;
@@ -122,7 +243,6 @@ button {
   padding: 8px;
 }
 
-/* ===== Content area ===== */
 .content {
   flex: 1;
   overflow: auto;
@@ -131,12 +251,6 @@ button {
   border: 1px solid #919b9c;
   background: white;
   text-align: center;
-}
-
-.status-bar {
-  padding: 4px 8px;
-  font-size: 12px;
-  border-top: 1px solid #aca899;
 }
 
 /* ===== Flashcard ===== */
@@ -161,8 +275,8 @@ button {
 }
 
 .word {
-  font-size: 40px;
   margin: 16px 0;
+  font-size: 40px;
 }
 
 .answer {
@@ -207,12 +321,6 @@ button {
 .wrong {
   color: red;
   font-weight: bold;
-}
-
-input {
-  padding: 6px;
-  font-size: 16px;
-  border: 1px solid #7f9db9;
 }
 
 /* ===== Dictionary table ===== */
@@ -299,6 +407,8 @@ tr.learned {
   font-size: 18px;
   font-style: italic;
   font-weight: bold;
+  line-height: 40px;
+  text-decoration: none;
   background: linear-gradient(#3da73d, #2f7f2f);
 }
 
@@ -308,6 +418,7 @@ tr.learned {
   border: 1px solid #1e52b7;
   border-radius: 3px;
   color: white;
+  font-size: 14px;
   background: #3c81f3;
 }
 

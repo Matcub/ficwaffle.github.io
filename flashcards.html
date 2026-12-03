@@ -50,7 +50,72 @@
       </select>
     </div>
 
-    <div class="content" id="content"></div>
+    <div class="content">
+
+      <!-- Each mode has its own part. script.js shows one and hides the others. -->
+
+      <!-- Flashcards -->
+      <div id="mode-cards">
+        <div class="card" id="card" onclick="flipCard()">
+          <p class="small info"></p>
+          <p class="word" id="card-word"></p>
+          <p class="small" id="card-hint">Click the card to see the answer</p>
+          <div id="card-back">
+            <p class="answer" id="card-answer"></p>
+            <p id="card-plural"></p>
+          </div>
+        </div>
+        <div class="buttons">
+          <button onclick="nextWord()">I don't know</button>
+          <button onclick="knowWord()">I know it</button>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div id="mode-quiz">
+        <p class="small info"></p>
+        <p class="word" id="quiz-word"></p>
+        <p>What does it mean?</p>
+        <button class="option" onclick="checkQuiz(0)"></button>
+        <button class="option" onclick="checkQuiz(1)"></button>
+        <button class="option" onclick="checkQuiz(2)"></button>
+        <button class="option" onclick="checkQuiz(3)"></button>
+      </div>
+
+      <!-- Write -->
+      <div id="mode-write">
+        <p class="small info"></p>
+        <p class="word" id="write-word"></p>
+        <p id="write-tip"></p>
+        <input id="answer" onkeydown="if (event.key === 'Enter') checkWrite()">
+        <button class="next" onclick="checkWrite()">Check</button>
+      </div>
+
+      <!-- der die das -->
+      <div id="mode-articles">
+        <p class="small info"></p>
+        <p class="word" id="articles-word"></p>
+        <p id="articles-english"></p>
+        <div class="buttons">
+          <button onclick="checkArticle('der')">der</button>
+          <button onclick="checkArticle('die')">die</button>
+          <button onclick="checkArticle('das')">das</button>
+        </div>
+      </div>
+
+      <!-- Dictionary -->
+      <div id="mode-dictionary">
+        <input id="search" placeholder="Search..." oninput="drawDictionary()">
+        <table>
+          <thead><tr><th>German</th><th>Plural</th><th>English</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <!-- "Correct!" or "Wrong!" and the Next button (for Quiz, Write and der die das) -->
+      <p id="message"></p>
+      <button class="next" id="next" onclick="nextWord()">Next</button>
+    </div>
 
     <div class="status-bar" id="status"></div>
   </div>
