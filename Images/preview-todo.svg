@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-family="Tahoma, Verdana, sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a7bd5"/>
+      <stop offset="1" stop-color="#9cc6f5"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a93ff"/>
+      <stop offset="0.3" stop-color="#0058ee"/>
+      <stop offset="0.7" stop-color="#0054e3"/>
+      <stop offset="1" stop-color="#003092"/>
+    </linearGradient>
+    <linearGradient id="button" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#ece9d8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Desktop -->
+  <rect width="320" height="200" fill="url(#sky)"/>
+  <path d="M0 160 Q110 140 200 165 T320 155 V200 H0Z" fill="#4f9a2f"/>
+
+  <!-- Window -->
+  <rect x="26" y="14" width="268" height="176" rx="6" fill="#0831d9"/>
+  <rect x="29" y="17" width="262" height="18" rx="4" fill="url(#title)"/>
+  <text x="36" y="30" fill="#fff" font-size="10" font-weight="bold">To-do list</text>
+  <rect x="246" y="20" width="12" height="12" rx="2" fill="#2263d5" stroke="#fff"/>
+  <rect x="261" y="20" width="12" height="12" rx="2" fill="#2263d5" stroke="#fff"/>
+  <rect x="276" y="20" width="12" height="12" rx="2" fill="#e0442b" stroke="#fff"/>
+  <path d="M279 23l6 6M285 23l-6 6" stroke="#fff" stroke-width="1.5"/>
+  <rect x="29" y="35" width="262" height="152" fill="#ece9d8"/>
+
+  <!-- Menu bar -->
+  <text x="36" y="46" font-size="7.5">Home</text>
+  <text x="62" y="46" font-size="7.5">Flashcards</text>
+  <line x1="29" y1="50" x2="291" y2="50" stroke="#aca899"/>
+
+  <!-- White area -->
+  <rect x="29" y="51" width="262" height="124" fill="#fff"/>
+  <text x="38" y="67" font-size="12" font-weight="bold" fill="#0c32a0">To-do list</text>
+
+  <!-- New task box and Add button -->
+  <rect x="38" y="74" width="150" height="15" fill="#fff" stroke="#7f9db9"/>
+  <text x="42" y="84.5" font-size="7.5" fill="#999">New task</text>
+  <rect x="192" y="74" width="30" height="15" rx="2" fill="url(#button)" stroke="#003c74"/>
+  <text x="207" y="84.5" font-size="7.5" text-anchor="middle">Add</text>
+
+  <!-- The list -->
+  <rect x="38" y="95" width="244" height="72" fill="#fff" stroke="#7f9db9"/>
+  <g font-size="8">
+    <rect x="44" y="101" width="9" height="9" rx="1.5" fill="#fff" stroke="#1c5180"/>
+    <path d="M46 105.5l2 2.2 3.6-4.6" stroke="#21a121" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <text x="59" y="108.5" fill="gray" text-decoration="line-through">German homework</text>
+    <line x1="38" y1="115" x2="282" y2="115" stroke="#eee"/>
+
+    <rect x="44" y="120" width="9" height="9" rx="1.5" fill="#fff" stroke="#1c5180"/>
+    <path d="M46 124.5l2 2.2 3.6-4.6" stroke="#21a121" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <text x="59" y="127.5" fill="gray" text-decoration="line-through">Learn 10 new words</text>
+    <line x1="38" y1="134" x2="282" y2="134" stroke="#eee"/>
+
+    <rect x="44" y="139" width="9" height="9" rx="1.5" fill="#fff" stroke="#1c5180"/>
+    <text x="59" y="146.5">Pack my school bag</text>
+    <line x1="38" y1="153" x2="282" y2="153" stroke="#eee"/>
+  </g>
+
+  <!-- Status bar -->
+  <line x1="29" y1="175" x2="291" y2="175" stroke="#aca899"/>
+  <text x="35" y="184" font-size="7">Tasks: 3</text>
+</svg>
